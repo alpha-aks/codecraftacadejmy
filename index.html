@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeCraft Academy – Premium JavaScript Course ₹1500</title>
+  <meta name="description" content="Enroll in our premium JavaScript course for just ₹1500. Learn modern JS from beginner to advanced. Get certified and boost your career today." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-icon">⚡</span>
+        <span>CodeCraft<strong>Academy</strong></span>
+      </a>
+      <div class="nav-links">
+        <a href="#courses" class="nav-link">Courses</a>
+        <a href="#enrolled" class="nav-link">My Enrollments</a>
+        <a href="#transactions" class="nav-link">Transactions</a>
+        <button class="btn-primary" id="openRegBtn" onclick="openModal('registerModal')">Register Now</button>
+      </div>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#courses" onclick="toggleMenu()">Courses</a>
+      <a href="#enrolled" onclick="toggleMenu()">My Enrollments</a>
+      <a href="#transactions" onclick="toggleMenu()">Transactions</a>
+      <button class="btn-primary w-full" onclick="toggleMenu(); openModal('registerModal')">Register Now</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="badge animate-in">🔥 Limited Time Offer – Only ₹1500</div>
+      <h1 class="hero-title animate-in delay-1">
+        Master <span class="gradient-text">JavaScript</span><br />from Zero to Hero
+      </h1>
+      <p class="hero-subtitle animate-in delay-2">
+        Industry-grade curriculum · Live projects · Certification included<br />
+        Join <strong>2,400+</strong> students already enrolled.
+      </p>
+      <div class="hero-actions animate-in delay-3">
+        <button class="btn-primary btn-lg" onclick="openModal('registerModal')">
+          <span>Enroll Now – ₹1500</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <a href="#courses" class="btn-ghost btn-lg">Explore Courses</a>
+      </div>
+      <div class="hero-stats animate-in delay-4">
+        <div class="stat"><strong>2,400+</strong><span>Students</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>98%</strong><span>Satisfaction</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>40+</strong><span>Hrs Content</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>₹1500</strong><span>All Inclusive</span></div>
+      </div>
+    </div>
+    <div class="hero-visual animate-in delay-2">
+      <div class="code-card glass">
+        <div class="code-header">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="code-filename">app.js</span>
+        </div>
+        <pre class="code-body"><span class="kw">const</span> <span class="var">course</span> = {
+  <span class="prop">name</span>: <span class="str">'JavaScript Mastery'</span>,
+  <span class="prop">price</span>: <span class="num">₹1500</span>,
+  <span class="prop">level</span>: <span class="str">'Beginner → Pro'</span>,
+  <span class="prop">certificate</span>: <span class="bool">true</span>,
+};
+
+<span class="kw">async function</span> <span class="fn">enroll</span>() {
+  <span class="kw">const</span> <span class="var">result</span> = <span class="kw">await</span> enroll(course);
+  console.<span class="fn">log</span>(<span class="str">'✅ Enrolled!'</span>, result);
+}</pre>
+        <div class="typing-cursor"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES SECTION -->
+  <section class="section" id="courses">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Our Courses</div>
+        <h2>Premium Learning Paths</h2>
+        <p>Carefully crafted curriculum designed by industry experts</p>
+      </div>
+      <div class="courses-grid" id="coursesGrid">
+        <!-- Cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ENROLLED SECTION -->
+  <section class="section section-alt" id="enrolled">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">My Enrollments</div>
+        <h2>Your Enrolled Courses</h2>
+        <p>Track your learning journey and course status</p>
+      </div>
+      <div class="enrolled-container" id="enrolledContainer">
+        <div class="empty-state" id="emptyEnrolled">
+          <div class="empty-icon">📚</div>
+          <h3>No Enrollments Yet</h3>
+          <p>Register for a course to get started on your learning journey</p>
+          <button class="btn-primary" onclick="openModal('registerModal')">Enroll Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSACTIONS SECTION -->
+  <section class="section" id="transactions">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-badge">Transaction History</div>
+        <h2>Payment Records</h2>
+        <p>Your complete payment history with transaction IDs</p>
+      </div>
+      <div class="table-wrapper" id="transactionTableWrapper">
+        <div class="empty-state" id="emptyTransactions">
+          <div class="empty-icon">💳</div>
+          <h3>No Transactions</h3>
+          <p>Complete a course purchase to see your transaction history</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTER MODAL -->
+  <dialog class="modal" id="registerModal" aria-labelledby="modalTitle">
+    <div class="modal-overlay" onclick="closeModal('registerModal')"></div>
+    <div class="modal-box glass">
+      <button class="modal-close" onclick="closeModal('registerModal')" aria-label="Close">✕</button>
+      <div class="modal-header">
+        <div class="modal-icon">🎓</div>
+        <h2 id="modalTitle">Register & Enroll</h2>
+        <p>Fill in your details to enroll in the course</p>
+      </div>
+      <form class="register-form" id="registerForm" onsubmit="handleRegistration(event)" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Atharva Krishna" required autocomplete="name" />
+            <span class="field-error" id="fullNameError"></span>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+            <span class="field-error" id="emailError"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required autocomplete="tel" />
+            <span class="field-error" id="phoneError"></span>
+          </div>
+          <div class="form-group">
+            <label for="course">Select Course *</label>
+            <select id="course" name="course" required>
+              <option value="">-- Choose a Course --</option>
+              <option value="js-mastery" data-price="1500" selected>JavaScript Mastery – ₹1500</option>
+              <option value="react-pro" data-price="1500">React Pro – ₹1500</option>
+              <option value="node-backend" data-price="1500">Node.js Backend – ₹1500</option>
+              <option value="fullstack" data-price="1500">Full Stack Bundle – ₹1500</option>
+            </select>
+            <span class="field-error" id="courseError"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="address">Address</label>
+          <input type="text" id="address" name="address" placeholder="Your city / state" autocomplete="street-address" />
+        </div>
+        <div class="payment-summary glass-inner">
+          <div class="pay-row">
+            <span>Course Fee</span>
+            <span id="courseFeeDisplay">₹1500</span>
+          </div>
+          <div class="pay-row">
+            <span>GST (0%)</span>
+            <span>₹0</span>
+          </div>
+          <div class="pay-divider"></div>
+          <div class="pay-row total">
+            <span>Total Amount</span>
+            <span>₹1500</span>
+          </div>
+        </div>
+        <div class="payment-method">
+          <label class="method-label">Payment Method</label>
+          <div class="method-options">
+            <label class="method-card active" id="upiOption">
+              <input type="radio" name="payMethod" value="upi" checked />
+              <span class="method-icon">📱</span>
+              <span>UPI</span>
+            </label>
+            <label class="method-card" id="cardOption">
+              <input type="radio" name="payMethod" value="card" />
+              <span class="method-icon">💳</span>
+              <span>Card</span>
+            </label>
+            <label class="method-card" id="netbankingOption">
+              <input type="radio" name="payMethod" value="netbanking" />
+              <span class="method-icon">🏦</span>
+              <span>Net Banking</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" id="agreeTerms" name="agreeTerms" required />
+          <label for="agreeTerms">I agree to the <a href="#" class="link">Terms & Conditions</a> and <a href="#" class="link">Privacy Policy</a></label>
+          <span class="field-error" id="termsError"></span>
+        </div>
+        <button type="submit" class="btn-primary btn-lg w-full" id="submitBtn">
+          <span id="submitText">Pay ₹1500 & Enroll</span>
+          <div class="spinner hidden" id="submitSpinner"></div>
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- SUCCESS MODAL -->
+  <dialog class="modal" id="successModal" aria-labelledby="successTitle">
+    <div class="modal-overlay" onclick="closeModal('successModal')"></div>
+    <div class="modal-box glass success-modal">
+      <button class="modal-close" onclick="closeModal('successModal')" aria-label="Close">✕</button>
+      <div class="success-animation">
+        <div class="checkmark-circle">
+          <svg class="checkmark" viewBox="0 0 52 52">
+            <circle class="checkmark-circle-bg" cx="26" cy="26" r="25" fill="none"/>
+            <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+          </svg>
+        </div>
+      </div>
+      <h2 id="successTitle">Enrollment Successful! 🎉</h2>
+      <p class="success-msg">Welcome aboard! Your course access is now active.</p>
+      <div class="transaction-card glass-inner">
+        <div class="txn-row">
+          <span class="txn-label">Transaction ID</span>
+          <span class="txn-value txn-id" id="successTxnId"></span>
+        </div>
+        <div class="txn-row">
+          <span class="txn-label">Course</span>
+          <span class="txn-value" id="successCourse"></span>
+        </div>
+        <div class="txn-row">
+          <span class="txn-label">Amount Paid</span>
+          <span class="txn-value paid-badge">₹1500 ✓ PAID</span>
+        </div>
+        <div class="txn-row">
+          <span class="txn-label">Status</span>
+          <span class="txn-value status-badge">CONFIRMED</span>
+        </div>
+        <div class="txn-row">
+          <span class="txn-label">Date</span>
+          <span class="txn-value" id="successDate"></span>
+        </div>
+      </div>
+      <button class="btn-primary btn-lg w-full" onclick="closeModal('successModal'); scrollTo('#enrolled')">
+        View My Enrollments →
+      </button>
+    </div>
+  </dialog>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="logo"><span class="logo-icon">⚡</span>CodeCraft<strong>Academy</strong></span>
+          <p>Empowering developers with industry-ready skills at an affordable price.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Twitter" class="social-btn">𝕏</a>
+            <a href="#" aria-label="LinkedIn" class="social-btn">in</a>
+            <a href="#" aria-label="YouTube" class="social-btn">▶</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Courses</h4>
+          <a href="#">JavaScript Mastery</a>
+          <a href="#">React Pro</a>
+          <a href="#">Node.js Backend</a>
+          <a href="#">Full Stack Bundle</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About Us</a>
+          <a href="#">Careers</a>
+          <a href="#">Blog</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">FAQ</a>
+          <a href="#">Refund Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 CodeCraft Academy. All rights reserved.</p>
+        <p>Made with ❤️ in India</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
